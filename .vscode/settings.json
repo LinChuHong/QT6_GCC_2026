@@ -1,0 +1,16 @@
+{
+    "cmake.options.statusBarVisibility": "visible",
+    "cmake.buildDirectory": "${workspaceFolder}/build-realpath-ninja",
+    "cmake.debugConfig": {
+        "environment": [
+            {
+                "name": "PATH",
+                "value": "${workspaceFolder}\\build-realpath-ninja\\vcpkg_installed\\x64-mingw-dynamic\\debug\\bin;${workspaceFolder}\\build-realpath-ninja\\vcpkg_installed\\x64-mingw-dynamic\\bin;C:\\Users\\Administrator\\scoop\\apps\\gcc\\current\\bin;${env:PATH}"
+            },
+            {
+                "name": "QT_QPA_PLATFORM_PLUGIN_PATH",
+                "value": "${workspaceFolder}\\build-realpath-ninja\\vcpkg_installed\\x64-mingw-dynamic\\debug\\Qt6\\plugins\\platforms"
+            }
+        ]
+    }
+}
