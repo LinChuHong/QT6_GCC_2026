@@ -1,7 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
-#include <gts.h>
-#include <thread>
+#include "worker.h"
+#include <QThread>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -18,6 +18,9 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
+    if (homeThread) {
+        homeThread->wait();
+    }
     delete ui;
 }
 
@@ -26,6 +29,26 @@ void MainWindow::on_goHome_clicked()
     // Handle the button toggle event here
     // For example, you can print a message to the console
     qDebug("Go Home button clicked!");
-    goHome(1); // Call the goHome function with the desired axis (e.g., axis 1)
 
+    if (homeThread) {
+        return;
+    }
+
+    ui->goHome->setEnabled(false);
+
+    auto *thread = new QThread(this);
+    auto *worker = new Worker;
+    worker->moveToThread(thread);
+
+    connect(thread, &QThread::started, worker, &Worker::doWork);
+    connect(worker, &Worker::finished, thread, &QThread::quit, Qt::DirectConnection);
+    connect(thread, &QThread::finished, worker, &QObject::deleteLater);
+    connect(thread, &QThread::finished, this, [this, thread]() {
+        homeThread = nullptr;
+        ui->goHome->setEnabled(true);
+        thread->deleteLater();
+    });
+
+    homeThread = thread;
+    thread->start();
 }

@@ -2,6 +2,8 @@
 
 #include <QMainWindow>
 
+class QThread;
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
     class MainWindow;
@@ -21,4 +23,5 @@ public slots:
 
 private:
     Ui::MainWindow *ui;
+    QThread *homeThread = nullptr;
 };

@@ -14,6 +14,8 @@ qt_add_executable(qt6_6
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    worker.h
+    worker.cpp
 )
 target_include_directories(qt6_6  PRIVATE 
     "${CMAKE_SOURCE_DIR}/gts/inc"
