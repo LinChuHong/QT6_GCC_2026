@@ -193,42 +193,42 @@ typedef struct CompileInfo
 
 typedef struct CrdPrm
 {
-    short dimension;                              // ×ø±êÏµÎ¬Êý
-    short profile[8];                             // ¹ØÁªprofileºÍ×ø±êÖá
-    double synVelMax;                             // ×î´óºÏ³ÉËÙ¶È
-    double synAccMax;                             // ×î´óºÏ³É¼ÓËÙ¶È
-    short evenTime;                               // ×îÐ¡ÔÈËÙÊ±¼ä
-    short setOriginFlag;                          // ÉèÖÃÔ­µã×ø±êÖµ±êÖ¾,0:Ä¬ÈÏµ±Ç°¹æ»®Î»ÖÃÎªÔ­µãÎ»ÖÃ;1:ÓÃ»§Ö¸¶¨Ô­µãÎ»ÖÃ
-    long originPos[8];                            // ÓÃ»§Ö¸¶¨µÄÔ­µãÎ»ÖÃ
+    short dimension;                              // ï¿½ï¿½ï¿½ï¿½ÏµÎ¬ï¿½ï¿½
+    short profile[8];                             // ï¿½ï¿½ï¿½ï¿½profileï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    double synVelMax;                             // ï¿½ï¿½ï¿½Ï³ï¿½ï¿½Ù¶ï¿½
+    double synAccMax;                             // ï¿½ï¿½ï¿½Ï³É¼ï¿½ï¿½Ù¶ï¿½
+    short evenTime;                               // ï¿½ï¿½Ð¡ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
+    short setOriginFlag;                          // ï¿½ï¿½ï¿½ï¿½Ô­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½Ö¾,0:Ä¬ï¿½Ïµï¿½Ç°ï¿½æ»®Î»ï¿½ï¿½ÎªÔ­ï¿½ï¿½Î»ï¿½ï¿½;1:ï¿½Ã»ï¿½Ö¸ï¿½ï¿½Ô­ï¿½ï¿½Î»ï¿½ï¿½
+    long originPos[8];                            // ï¿½Ã»ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½Ô­ï¿½ï¿½Î»ï¿½ï¿½
 }TCrdPrm;
 
 typedef struct CrdBufOperation
 {
-    short flag;                                   // ±êÖ¾¸Ã²å²¹¶ÎÊÇ·ñº¬ÓÐIOºÍÑÓÊ±
-    unsigned short delay;                         // ÑÓÊ±Ê±¼ä
-    short doType;                                 // »º´æÇøIOµÄÀàÐÍ,0:²»Êä³öIO
-    unsigned short doMask;                        // »º´æÇøIOµÄÊä³ö¿ØÖÆÑÚÂë
-    unsigned short doValue;                       // »º´æÇøIOµÄÊä³öÖµ
-    unsigned short dataExt[CRD_OPERATION_DATA_EXT_MAX];     // ¸¨Öú²Ù×÷À©Õ¹Êý¾Ý
+    short flag;                                   // ï¿½ï¿½Ö¾ï¿½Ã²å²¹ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½Ê±
+    unsigned short delay;                         // ï¿½ï¿½Ê±Ê±ï¿½ï¿½
+    short doType;                                 // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½ï¿½ï¿½,0:ï¿½ï¿½ï¿½ï¿½ï¿½IO
+    unsigned short doMask;                        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    unsigned short doValue;                       // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½IOï¿½ï¿½ï¿½ï¿½ï¿½Öµ
+    unsigned short dataExt[CRD_OPERATION_DATA_EXT_MAX];     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¹ï¿½ï¿½ï¿½ï¿½
 }TCrdBufOperation;
 
 typedef struct CrdData
 {
-    short motionType;                             // ÔË¶¯ÀàÐÍ,0:Ö±Ïß²å²¹,1:Ô²»¡²å²¹
-    short circlePlat;                             // Ô²»¡²å²¹µÄÆ½Ãæ
-    long pos[INTERPOLATION_AXIS_MAX];             // µ±Ç°¶Î¸÷ÖáÖÕµãÎ»ÖÃ
-    double radius;                                  // Ô²»¡²å²¹µÄ°ë¾¶
-    short circleDir;                              // Ô²»¡Ðý×ª·½Ïò,0:Ë³Ê±Õë;1:ÄæÊ±Õë
-    double center[3];                               // Ô²»¡²å²¹µÄÔ²ÐÄ×ø±ê
-    double vel;                                   // µ±Ç°¶ÎºÏ³ÉÄ¿±êËÙ¶È
-    double acc;                                   // µ±Ç°¶ÎºÏ³É¼ÓËÙ¶È
-    short velEndZero;                             // ±êÖ¾µ±Ç°¶ÎµÄÖÕµãËÙ¶ÈÊÇ·ñÇ¿ÖÆÎª0,0:²»Ç¿ÖÆÎª0;1:Ç¿ÖÆÎª0
-    TCrdBufOperation operation;                   // »º´æÇøÑÓÊ±ºÍIO½á¹¹Ìå
+    short motionType;                             // ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½,0:Ö±ï¿½ß²å²¹,1:Ô²ï¿½ï¿½ï¿½å²¹
+    short circlePlat;                             // Ô²ï¿½ï¿½ï¿½å²¹ï¿½ï¿½Æ½ï¿½ï¿½
+    long pos[INTERPOLATION_AXIS_MAX];             // ï¿½ï¿½Ç°ï¿½Î¸ï¿½ï¿½ï¿½ï¿½Õµï¿½Î»ï¿½ï¿½
+    double radius;                                  // Ô²ï¿½ï¿½ï¿½å²¹ï¿½Ä°ë¾¶
+    short circleDir;                              // Ô²ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½ï¿½ï¿½,0:Ë³Ê±ï¿½ï¿½;1:ï¿½ï¿½Ê±ï¿½ï¿½
+    double center[3];                               // Ô²ï¿½ï¿½ï¿½å²¹ï¿½ï¿½Ô²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    double vel;                                   // ï¿½ï¿½Ç°ï¿½ÎºÏ³ï¿½Ä¿ï¿½ï¿½ï¿½Ù¶ï¿½
+    double acc;                                   // ï¿½ï¿½Ç°ï¿½ÎºÏ³É¼ï¿½ï¿½Ù¶ï¿½
+    short velEndZero;                             // ï¿½ï¿½Ö¾ï¿½ï¿½Ç°ï¿½Îµï¿½ï¿½Õµï¿½ï¿½Ù¶ï¿½ï¿½Ç·ï¿½Ç¿ï¿½ï¿½Îª0,0:ï¿½ï¿½Ç¿ï¿½ï¿½Îª0;1:Ç¿ï¿½ï¿½Îª0
+    TCrdBufOperation operation;                   // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½IOï¿½á¹¹ï¿½ï¿½
 
-    double cos[INTERPOLATION_AXIS_MAX];           // µ±Ç°¶Î¸÷Öá¶ÔÓ¦µÄÓàÏÒÖµ
-    double velEnd;                                // µ±Ç°¶ÎºÏ³ÉÖÕµãËÙ¶È
-    double velEndAdjust;                          // µ÷ÕûÖÕµãËÙ¶ÈÊ±ÓÃµ½µÄ±äÁ¿(Ç°Õ°Ä£¿é)
-    double r;                                     // µ±Ç°¶ÎºÏ³ÉÎ»ÒÆÁ¿
+    double cos[INTERPOLATION_AXIS_MAX];           // ï¿½ï¿½Ç°ï¿½Î¸ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ
+    double velEnd;                                // ï¿½ï¿½Ç°ï¿½ÎºÏ³ï¿½ï¿½Õµï¿½ï¿½Ù¶ï¿½
+    double velEndAdjust;                          // ï¿½ï¿½ï¿½ï¿½ï¿½Õµï¿½ï¿½Ù¶ï¿½Ê±ï¿½Ãµï¿½ï¿½Ä±ï¿½ï¿½ï¿½(Ç°Õ°Ä£ï¿½ï¿½)
+    double r;                                     // ï¿½ï¿½Ç°ï¿½ÎºÏ³ï¿½Î»ï¿½ï¿½ï¿½ï¿½
 }TCrdData;
 
 typedef struct Trigger
@@ -709,17 +709,17 @@ GT_API GT_GetUuid(char *pCode,short count);
 //////////////////////////////////////////////////////////////////////////
 typedef struct  
 {
-	short count[2];                               // ÐÐÊýºÍÁÐÊý£¬×îÐ¡ÖµÎª2
-	long posBegin[2];                             // ÆðµãÎ»ÖÃ
-	long step[2];                                 // ²½³¤
+	short count[2];                               // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡ÖµÎª2
+	long posBegin[2];                             // ï¿½ï¿½ï¿½Î»ï¿½ï¿½
+	long step[2];                                 // ï¿½ï¿½ï¿½ï¿½
 } TCompensate2DTable;
 
 typedef struct  
 {
-	short enable;                                  // 2D²¹³¥Ê¹ÄÜ±êÖ¾
-	short tableIndex;                              // ËùÊ¹ÓÃµÄ2D²¹³¥±í
-	short axisType[2];	                           // ²é±íÖáÀàÐÍ
-	short axisIndex[2];	                           // ²é±íÖáË÷Òý
+	short enable;                                  // 2Dï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ü±ï¿½Ö¾
+	short tableIndex;                              // ï¿½ï¿½Ê¹ï¿½Ãµï¿½2Dï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	short axisType[2];	                           // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	short axisIndex[2];	                           // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 } TCompensate2D;
 
 GT_API GT_SetCompensate2DTable(short tableIndex,TCompensate2DTable *pTable,long *pData,short externComp=0);
@@ -781,23 +781,23 @@ GT_API GT_GetCompensate2DValue(short axis,double *pValue);
 
 typedef struct  
 {
-	short mode;						// »ØÁãÄ£Ê½
-	short moveDir;					// ÉèÖÃÆô¶¯ËÑË÷Ê±µÄÔË¶¯·½Ïò
-	short indexDir;					// ÉèÖÃIndexËÑË÷·½Ïò
-	short edge;						// ÉèÖÃ²¶»ñÑØ
-	short triggerIndex;				// ÓÃÓÚÉèÖÃ´¥·¢Æ÷£¬Îª-1±íÊ¾ºÍÖáºÅ¶ÔÓ¦
-	short pad1[3];					// ±£Áô1
-	double velHigh;					// HomeËÑË÷ËÙ¶È
-	double velLow;					// IndexËÑË÷ËÙ¶È
+	short mode;						// ï¿½ï¿½ï¿½ï¿½Ä£Ê½
+	short moveDir;					// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½
+	short indexDir;					// ï¿½ï¿½ï¿½ï¿½Indexï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	short edge;						// ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½
+	short triggerIndex;				// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îª-1ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Å¶ï¿½Ó¦
+	short pad1[3];					// ï¿½ï¿½ï¿½ï¿½1
+	double velHigh;					// Homeï¿½ï¿½ï¿½ï¿½ï¿½Ù¶ï¿½
+	double velLow;					// Indexï¿½ï¿½ï¿½ï¿½ï¿½Ù¶ï¿½
 	double acc;					
 	double dec;
 	short smoothTime;
-	short pad2[3];					// ±£Áô2
-	long homeOffset;				// Ô­µãÆ«ÒÆ
-	long searchHomeDistance;		// Home×î´óËÑË÷¾àÀë£¬Îª0±íÊ¾²»ÏÞÖÆ
-	long searchIndexDistance;		// Index×î´óËÑË÷¾àÀë£¬Îª0±íÊ¾²»ÏÞÖÆ
-	long escapeStep;				// ÍÑÀë²½³¤
-	long pad3[2];					// ±£Áô3
+	short pad2[3];					// ï¿½ï¿½ï¿½ï¿½2
+	long homeOffset;				// Ô­ï¿½ï¿½Æ«ï¿½ï¿½
+	long searchHomeDistance;		// Homeï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë£¬Îª0ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	long searchIndexDistance;		// Indexï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë£¬Îª0ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	long escapeStep;				// ï¿½ï¿½ï¿½ë²½ï¿½ï¿½
+	long pad3[2];					// ï¿½ï¿½ï¿½ï¿½3
 } THomePrm;
 
 typedef struct  
@@ -818,13 +818,13 @@ GT_API GT_GetHomeStatus(short axis,THomeStatus *pHomeStatus);
 //////////////////////////////////////////////////////////////////////////
 typedef struct ControlConfigEx
 {
-	short refType;			//Êä³ö²Î¿¼ÀàÐÍ£¬Ö»ÄÜÈ¡MC_AXIS
-	short refIndex;			//Êä³öÖáºÅ
-	short feedbackType;		//·´À¡ÀàÐÍ£¬ÎªMC_ENCODERÊ±±íÊ¾·´À¡ÀàÐÍÎª±àÂëÆ÷£¬ÎªMC_ADCÊ±±íÊ¾·´À¡ÀàÐÍÎªµçÑ¹
-	short feedbackIndex;	//·´À¡Í¨µÀºÅ
-	long errorLimit;		//Îó²î¼«ÏÞ£¬ÔÝÊ±²»Æð×÷ÓÃ
-	short feedbackSmooth;	//·´À¡Æ½»¬ÏµÊý£¬ÔÝÊ±²»Æð×÷ÓÃ
-	short controlSmooth;	//¿ØÖÆÆ÷Æ½»¬ÏµÊý£¬ÔÝÊ±²»Æð×÷ÓÃ
+	short refType;			//ï¿½ï¿½ï¿½ï¿½Î¿ï¿½ï¿½ï¿½ï¿½Í£ï¿½Ö»ï¿½ï¿½È¡MC_AXIS
+	short refIndex;			//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	short feedbackType;		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í£ï¿½ÎªMC_ENCODERÊ±ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÎªMC_ADCÊ±ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½Ñ¹
+	short feedbackIndex;	//ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½
+	long errorLimit;		//ï¿½ï¿½î¼«ï¿½Þ£ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	short feedbackSmooth;	//ï¿½ï¿½ï¿½ï¿½Æ½ï¿½ï¿½Ïµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	short controlSmooth;	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ½ï¿½ï¿½Ïµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 }TControlConfigEx;
 
@@ -837,9 +837,9 @@ typedef struct AdcConfig
 {
 	short active;	
 	short reverse;
-	double a;			//ÊäÈëµçÑ¹ÏßÐÔ±ä»»aÖµ£¬È¡ÖµÎª1
-	double b;			//ÊäÈëµçÑ¹ÏßÐÔ±ä»»bÖµ£¬È¡ÖµÎª0
-	short filterMode;	//ÂË²¨Ä£Ê½£¬0-FIRÂË²¨Ä£Ê½£¬1-IIRÂË²¨Ä£Ê½
+	double a;			//ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¹ï¿½ï¿½ï¿½Ô±ä»»aÖµï¿½ï¿½È¡ÖµÎª1
+	double b;			//ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¹ï¿½ï¿½ï¿½Ô±ä»»bÖµï¿½ï¿½È¡ÖµÎª0
+	short filterMode;	//ï¿½Ë²ï¿½Ä£Ê½ï¿½ï¿½0-FIRï¿½Ë²ï¿½Ä£Ê½ï¿½ï¿½1-IIRï¿½Ë²ï¿½Ä£Ê½
 
 } TAdcConfig;
 
@@ -858,8 +858,8 @@ GT_API GT_GetControlSuperimposed(short control,short *pSuperimposedType,short *p
 //////////////////////////////////////////////////////////////////////////
 //Pci Interrupt
 //////////////////////////////////////////////////////////////////////////
-#define PCI_INTERRUPT_SOURCE_USER		(1)				//PCIÖÐ¶ÏÔ´ÎªÓÃ»§×Ô¶¨Òå
-#define PCI_INTERRUPT_SOURCE_2DCOMPARE	(2)				//PCIÖÐ¶ÏÔ´Îª¶þÎ¬Î»ÖÃ±È½Ï
+#define PCI_INTERRUPT_SOURCE_USER		(1)				//PCIï¿½Ð¶ï¿½Ô´Îªï¿½Ã»ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½
+#define PCI_INTERRUPT_SOURCE_2DCOMPARE	(2)				//PCIï¿½Ð¶ï¿½Ô´Îªï¿½ï¿½Î¬Î»ï¿½Ã±È½ï¿½
 typedef struct
 {
 	short source;	//interrupt source of pci device
@@ -881,12 +881,12 @@ GT_API GT_GetLaserOnTime(short channel,unsigned long *pTime);
 
 typedef struct
 {
-	short work;			//ÊÇ·ñÒÑ¾­ÉèÖÃ²ÎÊý
-	short n;			//²¹³¥µãÊý
-	long startPos;		//ÆðÊ¼Î»ÖÃ
-	long lenPos;		//×Ü³¤¶È
-	long compPos[256];	//ÕýÏò²¹³¥Öµ
-	long compNeg[256];	//¸ºÏò²¹³¥Öµ
+	short work;			//ï¿½Ç·ï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½
+	short n;			//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	long startPos;		//ï¿½ï¿½Ê¼Î»ï¿½ï¿½
+	long lenPos;		//ï¿½Ü³ï¿½ï¿½ï¿½
+	long compPos[256];	//ï¿½ï¿½ï¿½ò²¹³ï¿½Öµ
+	long compNeg[256];	//ï¿½ï¿½ï¿½ò²¹³ï¿½Öµ
 
 }TLeadScrewPrm;
 
@@ -899,3 +899,15 @@ GT_API GT_MultiAxisOn(unsigned long mask);
 GT_API GT_MultiAxisOff(unsigned long mask);
 GT_API GT_SetAxisOnDelayTime(unsigned short ms);
 GT_API GT_GetAxisOnDelayTime(unsigned short *pMs);
+
+
+void tAxis1();
+void tAxis2();
+void hAxis1();
+void hAxis2();
+short move(uint8_t AXIS,long step,long speed);
+short move2(uint8_t AXIS,long step,long speed);
+void keyBoardMonitor();
+void commandhandler(const char*m, short error);
+void pDebug(const char*m,short error);
+short goHome(uint8_t gAxis);
